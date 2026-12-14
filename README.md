@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Rayzenchen/dsh-delete-session/actions/workflows/ci.yml/badge.svg)](https://github.com/Rayzenchen/dsh-delete-session/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-4b6bfb)
+![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-4b6bfb)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai) 的侧栏加一行「删除会话」：在会话行的「…」菜单里点一下、确认一次，这个会话就被**真正删掉**——对话记录、子代理会话、投影缓存和工作区引用一起清理。
 
@@ -11,7 +11,7 @@
 DeepSeek Harness（下文简称 DSH）自带「归档」，但归档只是把会话从侧栏挪走，文件还在磁盘上、还能被搜索到、还在占空间。这个插件补的就是那一步。
 
 - 当前版本：**1.0.0**
-- 适用于 DSH **0.2.2 及以上**（Web 与桌面端；已验证到 0.2.3-alpha.2）
+- 适用于 DSH **0.3.0-rc.2 至 0.3.x**（Web 与桌面端；`engines.dsh` 为 `^0.3.0-rc.2`；已按 0.3.0-rc.2 安装源码做静态兼容核对，真机端到端待复验）
 - 单文件 Host 插件 + 单文件 Client 插件，无构建步骤、无运行时依赖
 
 ## 它删什么，不删什么
@@ -109,6 +109,8 @@ npm test        # 6 个套件，147 条断言
 | `tools/verify-client-dialog.mjs` | 34 | 真实渲染的对话框：文案映射、无障碍属性、Tab 焦点锁、部分失败处理 |
 
 `verify-paths` 与 `verify-client-dialog` 在没有相应条件时会打印 `SKIP` 而不是失败：前者需要本机有会话目录，后者需要 `npm install` 装上的 React/jsdom。
+
+`verify-client-dialog` 使用 `package.json` 锁定的 `devDependencies`（React 18.3.1 与 jsdom）。当前 DSH 客户端运行时为 React 19，因此这套测试只做组件渲染逻辑回归，不等同于对目标版本的真机验证。
 
 **真机验收清单**（换机器或升级 DSH 之后建议跑一遍）：
 

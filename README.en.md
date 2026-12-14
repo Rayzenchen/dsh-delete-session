@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Rayzenchen/dsh-delete-session/actions/workflows/ci.yml/badge.svg)](https://github.com/Rayzenchen/dsh-delete-session/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2%2B-4b6bfb)
+![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-4b6bfb)
 
 Adds one row to DeepSeek Harness's sidebar session menu: **Delete session**. One click on a session's "…" menu, one confirmation, and the session is really gone — transcript, subagent sessions, projection cache and workspace references together.
 
@@ -11,7 +11,7 @@ Adds one row to DeepSeek Harness's sidebar session menu: **Delete session**. One
 DeepSeek Harness (DSH) ships with **Archive**, but archiving only moves a session out of the sidebar: the files stay on disk, stay searchable, and keep taking space. This plugin is that missing step.
 
 - Version: **1.0.0**
-- Requires DSH **0.2.2 or newer** (web and desktop; verified through 0.2.3-alpha.2)
+- Requires DSH **0.3.0-rc.2 through 0.3.x** (web and desktop; `engines.dsh` is `^0.3.0-rc.2`; statically checked against the installed 0.3.0-rc.2 sources, live end-to-end re-check pending)
 - A Host half and a Client half, one plain JavaScript file each — no build step, no runtime dependencies
 
 ## What it deletes, and what it leaves alone
@@ -109,6 +109,8 @@ npm test        # 6 suites, 147 assertions
 | `tools/verify-client-dialog.mjs` | 34 | The really-rendered dialog: copy mapping, accessibility attributes, Tab focus trap, partial-failure handling |
 
 `verify-paths` and `verify-client-dialog` print `SKIP` instead of failing when their prerequisites are absent: the first needs session directories on this machine, the second needs `npm install` for React and jsdom.
+
+`verify-client-dialog` uses the `devDependencies` pinned in `package.json` (React 18.3.1 and jsdom). The DSH client runtime is React 19, so this suite is a component-render regression check, not a live verification against the target version.
 
 **Live acceptance checklist** (worth running after moving machines or upgrading DSH):
 
