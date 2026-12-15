@@ -40,7 +40,7 @@ window.__ModuleLoader__.load({
      * half's `BUILD`: a mismatch between the two is how a page still running an
      * older bundle becomes visible instead of silent.
      */
-    const CLIENT_BUILD = '1.0.0'
+    const CLIENT_BUILD = '1.0.1'
     /** Where the deleted-but-still-live ids survive a renderer reload or a long outage. */
     const GHOST_STORAGE_KEY = 'dsh.delete-session.ghosts.v1'
     const GHOST_STORAGE_VERSION = 1

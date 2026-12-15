@@ -63,7 +63,7 @@ const MAX_BODY_BYTES = 4096
  * so that a probe (or a log line) identifies exactly one released generation. Bump
  * all three together: a Host/page mismatch then means a stale browser bundle.
  */
-const BUILD = '1.0.0'
+const BUILD = '1.0.1'
 
 /**
  * Ids this host run deleted.

@@ -10,7 +10,7 @@ Adds one row to DeepSeek Harness's sidebar session menu: **Delete session**. One
 
 DeepSeek Harness (DSH) ships with **Archive**, but archiving only moves a session out of the sidebar: the files stay on disk, stay searchable, and keep taking space. This plugin is that missing step.
 
-- Version: **1.0.0**
+- Version: **1.0.1**
 - Requires DSH **0.3.0-rc.2 through 0.3.x** (web and desktop; `engines.dsh` is `^0.3.0-rc.2`; statically checked against the installed 0.3.0-rc.2 sources, live end-to-end re-check pending)
 - A Host half and a Client half, one plain JavaScript file each — no build step, no runtime dependencies
 
